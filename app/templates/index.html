@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>HallMeal</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:2rem auto}input,select,button{margin:.2rem;padding:.4rem}</style></head>
+<body><h1>HallMeal - RUET Hall Meal Manager</h1>
+<p><a href="/docs">API docs (Swagger)</a></p>
+<h2>Register student</h2>
+<input id="name" placeholder="Name"><input id="roll" placeholder="Roll">
+<select id="category"><option>regular</option><option>scholarship</option><option>guest</option></select>
+<button id="add">Add</button><p id="msg"></p>
+<h2>Students</h2><ul id="list"></ul>
+<script>
+async function load(){const r=await fetch('/api/students');const s=await r.json();
+document.getElementById('list').innerHTML=s.map(x=>`<li>${x.roll} - ${x.name} (${x.category})</li>`).join('');}
+document.getElementById('add').onclick=async()=>{
+const nameVal=document.getElementById('name').value;
+const rollVal=document.getElementById('roll').value;
+const categoryVal=document.getElementById('category').value;
+const r=await fetch('/api/students',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({name:nameVal,roll:rollVal,category:categoryVal})});
+const d=await r.json();document.getElementById('msg').textContent=r.ok?'Student added':d.error;load();};
+load();
+</script></body></html>
