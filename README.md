@@ -42,3 +42,5 @@ python tools/cov.py      # stdlib-only coverage (no installs needed)
 ## AI use statement
 AI assistance (Claude) was used to draft the code, tests and documents.
 I reviewed and can explain every part.
+# Module: Booking & Cancellation Rules
+# Module: Menu & MealFactory
